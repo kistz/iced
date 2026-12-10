@@ -173,7 +173,11 @@ impl Compositor {
             wgpu::Features::SHADER_F16
         } else {
             wgpu::Features::empty()
-        } | wgpu::Features::SUBGROUP;
+        } | wgpu::Features::SUBGROUP
+            // A cache of compiled pipelines whoever draws with the device
+            // can keep between runs, where the backend has one (Vulkan).
+            // It changes nothing until a cache is made with it.
+            | (adapter.features() & wgpu::Features::PIPELINE_CACHE);
 
         // Mesh shaders and binding arrays of buffers are requested where
         // the adapter has them, with the limits it has for them. If the
