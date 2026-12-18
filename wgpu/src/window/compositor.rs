@@ -481,11 +481,12 @@ pub fn present_mode_from_env() -> Option<wgpu::PresentMode> {
 }
 
 /// What is requested on top of what iced needs, where the adapter has it:
-/// mesh shaders, and binding arrays of storage buffers, so that whoever
-/// draws with the device can bind many buffers at once.
+/// mesh shaders, and binding arrays of storage buffers and textures, so
+/// that whoever draws with the device can bind many of them at once.
 #[cfg(not(target_arch = "wasm32"))]
 const EXTRA_FEATURES: wgpu::Features = wgpu::Features::EXPERIMENTAL_MESH_SHADER
     .union(wgpu::Features::BUFFER_BINDING_ARRAY)
+    .union(wgpu::Features::TEXTURE_BINDING_ARRAY)
     .union(wgpu::Features::STORAGE_RESOURCE_BINDING_ARRAY)
     .union(wgpu::Features::PARTIALLY_BOUND_BINDING_ARRAY)
     .union(wgpu::Features::SAMPLED_TEXTURE_AND_STORAGE_BUFFER_ARRAY_NON_UNIFORM_INDEXING);
@@ -502,6 +503,7 @@ fn extras_from_env() -> wgpu::Features {
         return wgpu::Features::all();
     };
     let binding_arrays = wgpu::Features::BUFFER_BINDING_ARRAY
+        | wgpu::Features::TEXTURE_BINDING_ARRAY
         | wgpu::Features::STORAGE_RESOURCE_BINDING_ARRAY
         | wgpu::Features::PARTIALLY_BOUND_BINDING_ARRAY
         | wgpu::Features::SAMPLED_TEXTURE_AND_STORAGE_BUFFER_ARRAY_NON_UNIFORM_INDEXING;
