@@ -177,7 +177,10 @@ impl Compositor {
             // A cache of compiled pipelines whoever draws with the device
             // can keep between runs, where the backend has one (Vulkan).
             // It changes nothing until a cache is made with it.
-            | (adapter.features() & wgpu::Features::PIPELINE_CACHE);
+            | (adapter.features() & wgpu::Features::PIPELINE_CACHE)
+            // Timestamps around passes, for whoever measures how long the
+            // device works on them. Nothing is written until a pass asks.
+            | (adapter.features() & wgpu::Features::TIMESTAMP_QUERY);
 
         // Mesh shaders and binding arrays of buffers are requested where
         // the adapter has them, with the limits it has for them. If the
